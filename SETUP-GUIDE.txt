@@ -1,0 +1,183 @@
+==============================================
+FOOD ORDER MANAGEMENT SYSTEM - WEB APPLICATION
+==============================================
+
+TECHNOLOGY STACK:
+- JSP (Java Server Pages)
+- JDBC (Java Database Connectivity)
+- HTML5
+- CSS3
+- JavaScript
+- AJAX
+- MySQL Database
+
+==============================================
+PREREQUISITES
+==============================================
+
+1. JDK 11 or higher
+2. Apache Tomcat 9.0 or higher
+3. MySQL Server 8.0 or higher
+4. MySQL Connector/J (placed in lib folder)
+
+==============================================
+PROJECT STRUCTURE
+==============================================
+
+d:\JavaProject\
+├── src\
+│   ├── main\
+│   │   ├── java\
+│   │   │   └── com\foodorder\
+│   │   │       ├── dao\          (Data Access Objects)
+│   │   │       ├── listener\     (Database initializer)
+│   │   │       ├── model\        (Domain models)
+│   │   │       ├── servlet\      (HTTP Servlets)
+│   │   │       └── util\         (Database utilities)
+│   │   ├── resources\
+│   │   │   ├── application.properties
+│   │   │   └── schema.sql
+│   │   └── webapp\
+│   │       ├── WEB-INF\
+│   │       │   └── web.xml
+│   │       ├── css\
+│   │       │   └── style.css
+│   │       ├── js\
+│   │       │   ├── employees.js
+│   │       │   ├── orderFood.js
+│   │       │   └── viewOrders.js
+│   │       ├── index.jsp
+│   │       ├── orderFood.jsp
+│   │       ├── employees.jsp
+│   │       └── viewOrders.jsp
+├── lib\
+│   └── mysql-connector-j-9.5.0.jar
+├── pom.xml
+├── build-webapp.cmd
+└── deploy-tomcat.cmd
+
+==============================================
+SETUP INSTRUCTIONS
+==============================================
+
+STEP 1: Database Configuration
+-------------------------------
+1. Open src\main\resources\application.properties
+2. Update MySQL credentials:
+   - host=localhost
+   - port=3306
+   - database=food_order_db
+   - username=root
+   - password=YOUR_MYSQL_PASSWORD
+
+STEP 2: Build the Application
+------------------------------
+1. Ensure MySQL Connector JAR is in lib\ folder
+2. Run: build-webapp.cmd
+3. This will create: target\food-order-webapp.war
+
+STEP 3: Deploy to Tomcat
+-------------------------
+Option A - Automatic:
+1. Update TOMCAT_HOME in deploy-tomcat.cmd (if needed)
+2. Run: deploy-tomcat.cmd
+
+Option B - Manual:
+1. Copy target\food-order-webapp.war to Tomcat's webapps folder
+2. Start Tomcat
+3. Tomcat will auto-deploy the WAR file
+
+STEP 4: Access the Application
+-------------------------------
+1. Start Tomcat server
+2. Open browser
+3. Go to: http://localhost:8080/food-order-webapp/
+
+==============================================
+FEATURES
+==============================================
+
+✅ ORDER FOOD
+   - Browse menu with prices
+   - Add items to cart
+   - Dynamic cart calculation
+   - Place orders with customer details
+   - Real-time AJAX updates
+
+✅ EMPLOYEE MANAGEMENT
+   - Add new employees
+   - View all employee records
+   - Search by ID or Name
+   - Delete employee records
+   - All operations use AJAX
+
+✅ VIEW ORDERS
+   - Display recent orders
+   - Order details with items
+   - Customer information
+   - Total calculation
+   - Configurable order limit
+
+==============================================
+API ENDPOINTS
+==============================================
+
+/employee
+  GET  ?action=list           - List all employees
+  GET  ?action=search         - Search employees
+  POST ?action=add            - Add employee
+  POST ?action=delete         - Delete employee
+
+/food
+  GET  (no params)            - List all food items
+
+/order
+  GET  ?action=recent&limit=N - Get recent orders
+  POST (JSON body)            - Place new order
+
+==============================================
+DATABASE SCHEMA
+==============================================
+
+Tables:
+- employees     (id, name, phone, address, department, dob, joining_date)
+- food_items    (id, name, price)
+- orders        (id, customer_name, phone, address, order_date)
+- order_items   (id, order_id, food_item_id, quantity, unit_price)
+
+Pre-seeded Food Items:
+- Veg Burger (Rs. 80)
+- Chicken Burger (Rs. 120)
+- French Fries (Rs. 60)
+- Veg Pizza (Rs. 180)
+- Chicken Pizza (Rs. 220)
+- Coke (Rs. 40)
+
+==============================================
+TROUBLESHOOTING
+==============================================
+
+Issue: Build fails
+Solution: Ensure servlet-api.jar path is correct in build-webapp.cmd
+
+Issue: Database connection error
+Solution: Check application.properties credentials and MySQL is running
+
+Issue: 404 Error
+Solution: Ensure WAR is deployed and Tomcat is started
+
+Issue: AJAX not working
+Solution: Check browser console for errors, ensure servlets are mapped correctly
+
+==============================================
+CONTACT & SUPPORT
+==============================================
+
+For issues or questions, check:
+- Tomcat logs: TOMCAT_HOME/logs/catalina.out
+- Browser console for JavaScript errors
+- Database connection in application.properties
+
+==============================================
+PROJECT COMPLETED SUCCESSFULLY!
+==============================================
